@@ -6,6 +6,7 @@
 <p><strong>Date:</strong> {{ event.date.strftime('%d %b %Y, %H:%M') }}</p>
 <p><strong>Location:</strong> {{ event.location }}</p>
 <p><strong>Free places:</strong> {{ event.free_places }}</p>
+
 {% if event.free_places > 0 and event.date > now() %}
   <div class="card p-4 mt-4"><h3>Register for event</h3>
     <form method="post" action="{{ url_for('register', event_id=event.id) }}">
@@ -16,6 +17,8 @@
       <button class="btn btn-primary">Register</button>
     </form>
   </div>
+{% elif event.date > now() %}
+  <div class="alert alert-secondary">This event is full.</div>
 {% else %}
   <div class="alert alert-secondary">Registration is closed.</div>
 {% endif %}
