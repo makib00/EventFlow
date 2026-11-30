@@ -8,7 +8,13 @@
       <div class="card h-100"><div class="card-body">
         <h4>{{ event.title }}</h4>
         <p class="text-muted">{{ event.date.strftime('%d %b %Y, %H:%M') }} · {{ event.location }}</p>
-        <p>{{ event.free_places }} free places</p>
+        {% if event.free_places <= 0 %}
+          <p>Fully booked</p>
+        {% elif event.free_places == 1 %}
+          <p>1 free place</p>
+        {% else %}
+          <p>{{ event.free_places }} free places</p>
+        {% endif %}
         <a href="{{ url_for('event_details', event_id=event.id) }}" class="btn btn-primary">View event</a>
       </div></div>
     </div>
