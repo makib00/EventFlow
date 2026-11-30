@@ -32,3 +32,7 @@ CREATE TABLE IF NOT EXISTS registrations (
 CREATE UNIQUE INDEX IF NOT EXISTS one_active_registration
     ON registrations (event_id, LOWER(participant_email))
     WHERE status = 'active';
+
+CREATE INDEX IF NOT EXISTS public_events_by_date
+    ON events (date)
+    WHERE is_public = TRUE;
