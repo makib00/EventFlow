@@ -182,7 +182,7 @@ def create_event():
         else:
             with db() as conn:
                 conn.execute("""INSERT INTO events (organizer_id, title, description, date, location, capacity)
-                                VALUES (%s, %s, %s, %s, %s)""",
+                                VALUES (%s, %s, %s, %s, %s, %s)""",
                              (current_user()["id"], title, description, date, location, capacity))
             flash("Event created.", "success")
             return redirect(url_for("dashboard"))
